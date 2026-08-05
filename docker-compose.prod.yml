@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: anigazo-maker
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - anigazo-network
+    expose:
+      - "3000"
+
+  nginx:
+    image: nginx:alpine
+    container_name: anigazo-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+      - ./static:/usr/share/nginx/html/static:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+    networks:
+      - anigazo-network
+
+networks:
+  anigazo-network:
+    driver: bridge
+
