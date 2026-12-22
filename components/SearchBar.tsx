@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Suggestion } from '@/types/anime';
 import { fetchSuggestions } from '@/lib/animeApi';
+import { Icon } from '@/components/Icon';
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
@@ -64,47 +65,56 @@ export function SearchBar({ onSearch, onSuggestionSelect }: SearchBarProps) {
   };
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-2xl">
-      <form onSubmit={handleSubmit} className="relative">
+    <div ref={containerRef} className="relative w-full max-w-2xl text-left text-on-surface">
+      <form
+        onSubmit={handleSubmit}
+        className="flex h-14 items-center gap-3 rounded-full bg-surface pr-2 pl-4 outline-offset-2 outline-secondary has-[input:focus-visible]:outline-3"
+      >
+        <Icon name="search" className="size-6 flex-none text-on-surface-variant" />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => query.trim() && setIsOpen(true)}
           placeholder="アニメのタイトルを検索..."
-          className="w-full px-4 py-3 text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent backdrop-blur-md bg-white/80"
+          aria-label="アニメのタイトルを検索"
+          className="body-large h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-on-surface-variant"
         />
         <button
           type="submit"
-          className="absolute right-3 top-1/2 -translate-y-1/2 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors cursor-pointer"
+          className="m3e-btn m3e-btn--tonal m3e-btn--s"
         >
           検索
         </button>
       </form>
 
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-lg shadow-lg z-50 max-h-96 overflow-y-auto">
-          {isLoading ? (
-            <div className="px-4 py-3 text-center text-gray-500">読み込み中...</div>
-          ) : suggestions.length > 0 ? (
-            <ul>
-              {suggestions.map((suggestion, index) => (
-                <li
-                  key={index}
-                  onClick={() => handleSuggestionClick(suggestion.keyword)}
-                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer border-b last:border-b-0"
-                >
-                  <div
-                    dangerouslySetInnerHTML={{ __html: suggestion.keyword_hl }}
-                    className="text-sm"
-                  />
-                  <span className="text-xs text-gray-500">{suggestion.meta}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="px-4 py-3 text-center text-gray-500">候補がありません</div>
-          )}
+        <div className="absolute top-full left-0 right-0 mt-2 bg-surface-container-high rounded-xl shadow-(--elevation-2) z-50 overflow-hidden">
+          <div className="max-h-96 overflow-y-auto py-2 [scrollbar-color:var(--outline)_transparent] [scrollbar-width:thin]">
+            {isLoading ? (
+              <div className="flex justify-center py-1">
+                <span className="m3e-loading" role="status" aria-label="読み込み中" />
+              </div>
+            ) : suggestions.length > 0 ? (
+              <ul>
+                {suggestions.map((suggestion, index) => (
+                  <li
+                    key={index}
+                    onClick={() => handleSuggestionClick(suggestion.keyword)}
+                    className="flex min-h-12 flex-col justify-center px-6 py-2 cursor-pointer hover:bg-secondary-container hover:text-on-secondary-container"
+                  >
+                    <div
+                      dangerouslySetInnerHTML={{ __html: suggestion.keyword_hl }}
+                      className="body-large"
+                    />
+                    <span className="body-small text-on-surface-variant">{suggestion.meta}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="body-medium px-4 py-3 text-center text-on-surface-variant">候補がありません</div>
+            )}
+          </div>
         </div>
       )}
     </div>

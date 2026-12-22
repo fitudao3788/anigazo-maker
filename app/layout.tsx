@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Noto_Sans_JP, Roboto_Flex } from "next/font/google";
+import { ADSENSE_CLIENT } from "@/lib/adsense";
 import "./globals.css";
 import {GoogleTagManager} from "@next/third-parties/google";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const robotoFlex = Roboto_Flex({
+  variable: "--font-roboto-flex",
   subsets: ["latin"],
+  axes: ["opsz"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// 日本語グリフは多数のサブセットに分かれるため、プリロードせず必要な分だけ読み込む
+const notoSansJp = Noto_Sans_JP({
+  variable: "--font-noto-sans-jp",
+  preload: false,
 });
 
-const adsensePublisherId = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID;
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 export const metadata: Metadata = {
@@ -30,19 +31,20 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${robotoFlex.variable} ${notoSansJp.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Google AdSense */}
-        <Script
+        {/* Google AdSense: async の script は React が <head> に移し、配信される HTML に直接含まれる */}
+        {ADSENSE_CLIENT && (
+          <script
             async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-${adsensePublisherId}`}
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
             crossOrigin="anonymous"
-            strategy="afterInteractive"
-        />
+          />
+        )}
         {children}
       </body>
-      <GoogleTagManager gtmId={gtmId} />
+      {gtmId && <GoogleTagManager gtmId={gtmId} />}
     </html>
   );
 }

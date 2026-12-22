@@ -3,7 +3,7 @@
 
 ## 技術要件
 フロントエンド/バックエンド: Next.js (TypeScript)
-デザインシステム/アニメーション: Liquid Glass
+デザインシステム/アニメーション: Material 3 Expressive (`design-system/m3e`)
 
 ## 動作フロー
 1. 検索窓でアニメのタイトル名を検索する (サジェストも表示)

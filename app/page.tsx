@@ -7,7 +7,11 @@ import { SearchResults } from '@/components/SearchResults';
 import { CanvasDisplay } from '@/components/CanvasDisplay';
 import { CanvasList } from '@/components/CanvasList';
 import { DownloadButton } from '@/components/DownloadButton';
+import { AdUnit } from '@/components/AdUnit';
 import { fetchSearchResults } from '@/lib/animeApi';
+import { ADSENSE_SLOT } from '@/lib/adsense';
+// リップルとローディング表示の描画 (副作用のみ)
+import '@/design-system/m3e/bundle.js';
 
 export default function Home() {
   const [searchResults, setSearchResults] = useState<Work[]>([]);
@@ -45,24 +49,22 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      <div className="container mx-auto px-4 py-8 max-w-6xl">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">アニメ画像生成ツール</h1>
-          <p className="text-gray-300">お気に入りのアニメでオリジナル画像を作成</p>
-        </div>
-
-        {/* Search Section */}
-        <div className="flex justify-center mb-8">
+    <main className="min-h-screen bg-surface text-on-surface">
+      <div className="container mx-auto px-4 py-6 max-w-6xl">
+        {/* Hero: タイトルと検索 */}
+        <header className="m3e-card m3e-card--hero mb-6 flex flex-col items-center px-4 py-8 text-center sm:px-8 sm:py-12">
+          <h1 className="emphasized-headline-medium sm:text-[45px] sm:leading-[52px]">
+            アニメ画像生成ツール
+          </h1>
+          <p className="body-large mt-2 mb-6">お気に入りのアニメでオリジナル画像を作成</p>
           <SearchBar onSearch={handleSearch} onSuggestionSelect={handleSearch} />
-        </div>
+        </header>
 
         {/* Main Content Area */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left: Search Results */}
           <div className="lg:col-span-2">
-            <div className="bg-white/10 backdrop-blur-md rounded-lg p-6 border border-white/20">
+            <div className="m3e-card m3e-card--outlined">
               <SearchResults
                 results={searchResults}
                 isLoading={isLoading}
@@ -73,7 +75,7 @@ export default function Home() {
 
           {/* Right: Canvas Info */}
           <div className="lg:col-span-1">
-            <div className="bg-white/10 backdrop-blur-md rounded-lg p-6 border border-white/20">
+            <div className="m3e-card m3e-card--elevated">
               <CanvasList
                 items={canvasItems}
                 onMove={handleMoveItem}
@@ -83,16 +85,18 @@ export default function Home() {
                 <DownloadButton items={canvasItems} />
               </div>
             </div>
+            {/* PC では右列の下、スマホではプレビューの真上に出る。誤タップを防ぐためボタンから離す */}
+            <AdUnit slot={ADSENSE_SLOT} width={300} height={250} className="mt-6" />
           </div>
         </div>
 
         {/* Canvas Display */}
-        <div className="mt-8">
-          <div className="bg-white/10 backdrop-blur-md rounded-lg p-6 border border-white/20">
+        <div className="mt-6">
+          <div className="m3e-card m3e-card--elevated">
             <CanvasDisplay items={canvasItems} />
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

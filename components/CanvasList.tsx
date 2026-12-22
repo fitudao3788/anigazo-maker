@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { CanvasItem } from '@/types/anime';
+import { Icon } from '@/components/Icon';
 
 interface CanvasListProps {
   items: CanvasItem[];
@@ -12,7 +12,7 @@ interface CanvasListProps {
 export function CanvasList({ items, onMove, onRemove }: CanvasListProps) {
   if (items.length === 0) {
     return (
-      <div className="text-center py-8 text-gray-500">
+      <div className="body-medium text-center py-8 text-on-surface-variant">
         アニメをキャンバスに追加してください
       </div>
     );
@@ -20,17 +20,17 @@ export function CanvasList({ items, onMove, onRemove }: CanvasListProps) {
 
   return (
     <div className="w-full">
-      <h2 className="text-lg font-semibold mb-4 text-white">アニメ一覧</h2>
-      <div className="space-y-2">
+      <h2 className="emphasized-title-large mb-4">アニメ一覧</h2>
+      <ul className="flex flex-col gap-0.5">
         {items.map((item, index) => (
-          <div
+          <li
             key={item.id}
-            className="flex items-center justify-between gap-2 p-3 bg-white/80 rounded-lg border border-gray-200 backdrop-blur-md"
+            className="flex items-center justify-between gap-2 py-1 pr-2 pl-4 min-h-14 bg-surface-container-high rounded-xs first:rounded-t-lg last:rounded-b-lg"
           >
-            <span className="text-sm font-medium text-gray-700 min-w-fit">
+            <span className="emphasized-label-large text-primary min-w-fit">
               #{index + 1}
             </span>
-            <span className="text-sm text-gray-600 flex-1 truncate">
+            <span className="body-medium flex-1 truncate">
               {item.title}
             </span>
 
@@ -38,32 +38,35 @@ export function CanvasList({ items, onMove, onRemove }: CanvasListProps) {
               {index > 0 && (
                 <button
                   onClick={() => onMove(index, index - 1)}
-                  className="p-2 hover:bg-gray-200 rounded transition-colors"
+                  className="m3e-ib"
                   title="上へ"
+                  aria-label={`${item.title}を上へ`}
                 >
-                  ↑
+                  <Icon name="arrowUp" />
                 </button>
               )}
               {index < items.length - 1 && (
                 <button
                   onClick={() => onMove(index, index + 1)}
-                  className="p-2 hover:bg-gray-200 rounded transition-colors"
+                  className="m3e-ib"
                   title="下へ"
+                  aria-label={`${item.title}を下へ`}
                 >
-                  ↓
+                  <Icon name="arrowDown" />
                 </button>
               )}
               <button
                 onClick={() => onRemove(index)}
-                className="p-2 hover:bg-red-100 text-red-500 rounded transition-colors"
+                className="m3e-ib"
                 title="削除"
+                aria-label={`${item.title}を削除`}
               >
-                ✕
+                <Icon name="close" />
               </button>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

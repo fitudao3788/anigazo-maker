@@ -1,0 +1,154 @@
+/* 取り込み時の変更: ダークの適用条件を [data-theme="dark"] から OS 設定 (prefers-color-scheme) に置き換え */
+/* Material 3 Expressive — generated from tokens.json */
+:root, [data-theme="light"] {
+  --primary: #6750A4;
+  --on-primary: #FFFFFF;
+  --primary-container: #EADDFF;
+  --on-primary-container: #21005D;
+  --secondary: #625B71;
+  --on-secondary: #FFFFFF;
+  --secondary-container: #E8DEF8;
+  --on-secondary-container: #1D192B;
+  --tertiary: #7D5260;
+  --on-tertiary: #FFFFFF;
+  --tertiary-container: #FFD8E4;
+  --on-tertiary-container: #31111D;
+  --error: #B3261E;
+  --on-error: #FFFFFF;
+  --error-container: #F9DEDC;
+  --on-error-container: #410E0B;
+  --surface: #FEF7FF;
+  --on-surface: #1D1B20;
+  --on-surface-variant: #49454F;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low: #F7F2FA;
+  --surface-container: #F3EDF7;
+  --surface-container-high: #ECE6F0;
+  --surface-container-highest: #E6E0E9;
+  --outline: #79747E;
+  --outline-variant: #CAC4D0;
+  --inverse-surface: #322F35;
+  --inverse-on-surface: #F5EFF7;
+  --inverse-primary: #D0BCFF;
+  --scrim: #000000;
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(0,0,0,0.30), 0 1px 3px 1px rgba(0,0,0,0.15);
+  --elevation-2: 0 1px 2px rgba(0,0,0,0.30), 0 2px 6px 2px rgba(0,0,0,0.15);
+  --elevation-3: 0 1px 3px rgba(0,0,0,0.30), 0 4px 8px 3px rgba(0,0,0,0.15);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+  --primary: #D0BCFF;
+  --on-primary: #381E72;
+  --primary-container: #4F378B;
+  --on-primary-container: #EADDFF;
+  --secondary: #CCC2DC;
+  --on-secondary: #332D41;
+  --secondary-container: #4A4458;
+  --on-secondary-container: #E8DEF8;
+  --tertiary: #EFB8C8;
+  --on-tertiary: #492532;
+  --tertiary-container: #633B48;
+  --on-tertiary-container: #FFD8E4;
+  --error: #F2B8B5;
+  --on-error: #601410;
+  --error-container: #8C1D18;
+  --on-error-container: #F9DEDC;
+  --surface: #141218;
+  --on-surface: #E6E0E9;
+  --on-surface-variant: #CAC4D0;
+  --surface-container-lowest: #0F0D13;
+  --surface-container-low: #1D1B20;
+  --surface-container: #211F26;
+  --surface-container-high: #2B2930;
+  --surface-container-highest: #36343B;
+  --outline: #938F99;
+  --outline-variant: #49454F;
+  --inverse-surface: #E6E0E9;
+  --inverse-on-surface: #322F35;
+  --inverse-primary: #6750A4;
+  --scrim: #000000;
+}
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --size-btn-xs: 32px;
+  --size-btn-s: 40px;
+  --size-btn-m: 56px;
+  --size-btn-l: 96px;
+  --size-btn-xl: 136px;
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-lg-inc: 20px;
+  --radius-xl: 28px;
+  --radius-xl-inc: 32px;
+  --radius-xxl: 48px;
+  --radius-full: 9999px;
+  --spring-expressive-fast-spatial: cubic-bezier(0.42, 1.67, 0.21, 0.90);
+  --spring-expressive-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1.00);
+  --spring-expressive-slow-spatial: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --spring-expressive-fast-effects: cubic-bezier(0.31, 0.94, 0.34, 1.00);
+  --spring-expressive-default-effects: cubic-bezier(0.34, 0.80, 0.34, 1.00);
+  --spring-expressive-slow-effects: cubic-bezier(0.34, 0.88, 0.34, 1.00);
+  --spring-standard-spatial: cubic-bezier(0.27, 1.06, 0.18, 1.00);
+  --spring-expressive-fast-spatial-damping: 0.6;
+  --spring-expressive-fast-spatial-stiffness: 800;
+  --spring-expressive-default-spatial-damping: 0.8;
+  --spring-expressive-default-spatial-stiffness: 380;
+  --spring-expressive-slow-spatial-damping: 0.8;
+  --spring-expressive-slow-spatial-stiffness: 200;
+  --spring-expressive-fast-effects-damping: 1;
+  --spring-expressive-fast-effects-stiffness: 3800;
+  --spring-expressive-default-effects-damping: 1;
+  --spring-expressive-default-effects-stiffness: 1600;
+  --spring-expressive-slow-effects-damping: 1;
+  --spring-expressive-slow-effects-stiffness: 800;
+  --dur-expressive-fast-spatial: 350ms;
+  --dur-expressive-default-spatial: 500ms;
+  --dur-expressive-slow-spatial: 650ms;
+  --dur-fast-effects: 150ms;
+  --dur-default-effects: 200ms;
+  --dur-slow-effects: 300ms;
+  --dur-standard-slow-spatial: 750ms;
+  --font-sans: "Roboto Flex", "Noto Sans JP", Roboto, system-ui, sans-serif;
+}
+.display-large { font-family: var(--font-sans); font-size: 57px; line-height: 64px; font-weight: 400; letter-spacing: -0.25px; }
+.display-medium { font-family: var(--font-sans); font-size: 45px; line-height: 52px; font-weight: 400; letter-spacing: 0px; }
+.display-small { font-family: var(--font-sans); font-size: 36px; line-height: 44px; font-weight: 400; letter-spacing: 0px; }
+.headline-large { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 400; letter-spacing: 0px; }
+.headline-medium { font-family: var(--font-sans); font-size: 28px; line-height: 36px; font-weight: 400; letter-spacing: 0px; }
+.headline-small { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 400; letter-spacing: 0px; }
+.title-large { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 400; letter-spacing: 0px; }
+.title-medium { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0.15px; }
+.title-small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.1px; }
+.body-large { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0.5px; }
+.body-medium { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.25px; }
+.body-small { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0.4px; }
+.label-large { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.1px; }
+.label-medium { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }
+.label-small { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }
+.emphasized-display-large { font-family: var(--font-sans); font-size: 57px; line-height: 64px; font-weight: 600; letter-spacing: -0.25px; }
+.emphasized-display-medium { font-family: var(--font-sans); font-size: 45px; line-height: 52px; font-weight: 600; letter-spacing: 0px; }
+.emphasized-display-small { font-family: var(--font-sans); font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: 0px; }
+.emphasized-headline-large { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: 0px; }
+.emphasized-headline-medium { font-family: var(--font-sans); font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: 0px; }
+.emphasized-headline-small { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: 0px; }
+.emphasized-title-large { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: 0px; }
+.emphasized-title-medium { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0.15px; }
+.emphasized-title-small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.1px; }
+.emphasized-body-large { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0.5px; }
+.emphasized-body-medium { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.25px; }
+.emphasized-body-small { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.4px; }
+.emphasized-label-large { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.1px; }
+.emphasized-label-medium { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.5px; }
+.emphasized-label-small { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: 0.5px; }

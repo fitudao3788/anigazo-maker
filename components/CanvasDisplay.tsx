@@ -1,28 +1,14 @@
 'use client';
 
 import { useRef, useEffect, useState } from 'react';
-import { CanvasItem, calculateGridConfig } from '@/types/anime';
+import { CanvasItem } from '@/types/anime';
+import { CANVAS_HEIGHT, CANVAS_WIDTH, calculateLayout, fitImage } from '@/lib/canvasLayout';
 import { getProxyImageUrl } from '@/lib/animeApi';
+import { Icon } from '@/components/Icon';
 
 interface CanvasDisplayProps {
   items: CanvasItem[];
 }
-
-// Helper function to calculate position in irregular grid
-const getGridPosition = (index: number, rowCells: number[]) => {
-  let currentIndex = 0;
-  
-  for (let row = 0; row < rowCells.length; row++) {
-    const cellsInRow = rowCells[row];
-    if (index < currentIndex + cellsInRow) {
-      const col = index - currentIndex;
-      return { row, col, cellsInRow };
-    }
-    currentIndex += cellsInRow;
-  }
-  
-  return { row: 0, col: 0, cellsInRow: 1 };
-};
 
 export function CanvasDisplay({ items }: CanvasDisplayProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -41,8 +27,8 @@ export function CanvasDisplay({ items }: CanvasDisplayProps) {
     if (!ctx) return;
 
     // Set canvas size
-    canvas.width = 1200;
-    canvas.height = 675;
+    canvas.width = CANVAS_WIDTH;
+    canvas.height = CANVAS_HEIGHT;
 
     // Fill background
     ctx.fillStyle = '#000000';
@@ -57,59 +43,34 @@ export function CanvasDisplay({ items }: CanvasDisplayProps) {
       return;
     }
 
-    // Calculate grid
-    const config = calculateGridConfig(items.length);
-
+    const frames = calculateLayout(items.length);
 
     // Load and draw images
+    // 一覧が変わった後に届いた古い画像を、新しいプレビューに描かないためのフラグ
+    let cancelled = false;
     let loadedCount = 0;
     items.forEach((item, index) => {
-      const { row, col, cellsInRow } = getGridPosition(index, config.rowCells);
-      
-      // Calculate position based on rownumber and column in row
-      // For each row, center the items if they don't fill the full width
-      const rowHeight = config.itemHeight;
-      const colWidth = 1200 / config.maxColumns;
-      const y = row * rowHeight;
-      
-      // Center items in their row if row is not full
-      const rowWidth = cellsInRow * colWidth;
-      const startX = (1200 - rowWidth) / 2;
-      const x = startX + col * colWidth;
+      const frame = frames[index];
 
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
-        // Calculate dimensions to fit the item while maintaining aspect ratio
-        const itemAspectRatio = img.width / img.height;
-        const gridAspectRatio = colWidth / rowHeight;
+        if (cancelled) return;
 
-        let drawWidth = colWidth;
-        let drawHeight = rowHeight;
-        let drawX = x;
-        let drawY = y;
+        const { x, y, width, height } = fitImage(frame, img.width, img.height);
+        ctx.drawImage(img, x, y, width, height);
 
-        if (itemAspectRatio > gridAspectRatio) {
-          // Image is wider
-          drawHeight = colWidth / itemAspectRatio;
-          drawY = y + (rowHeight - drawHeight) / 2;
-        } else {
-          // Image is taller
-          drawWidth = rowHeight * itemAspectRatio;
-          drawX = x + (colWidth - drawWidth) / 2;
-        }
-
-        ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
-        
         loadedCount++;
         if (loadedCount === items.length) {
           setIsLoading(false);
         }
       };
       img.onerror = () => {
+        if (cancelled) return;
+
         // Draw error placeholder
         ctx.fillStyle = '#ff3333';
-        ctx.fillRect(x, y, colWidth, rowHeight);
+        ctx.fillRect(frame.x, frame.y, frame.width, frame.height);
         
         loadedCount++;
         if (loadedCount === items.length) {
@@ -119,11 +80,15 @@ export function CanvasDisplay({ items }: CanvasDisplayProps) {
       
       img.src = getProxyImageUrl(item.imageUrl);
     });
+
+    return () => {
+      cancelled = true;
+    };
   }, [items, refreshKey]);
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative w-full bg-black rounded-lg overflow-hidden shadow-lg">
+      <div className="relative w-full bg-black rounded-md overflow-hidden">
         <div className="w-full aspect-video">
           <canvas
             ref={canvasRef}
@@ -131,17 +96,22 @@ export function CanvasDisplay({ items }: CanvasDisplayProps) {
           />
         </div>
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/50">
-            <div className="text-white">プレビューを作成中...</div>
+          <div className="absolute inset-0 flex items-center justify-center bg-scrim/50">
+            <span
+              className="m3e-loading m3e-loading--contained"
+              role="status"
+              aria-label="プレビューを作成中"
+            />
           </div>
         )}
       </div>
       <button
         onClick={handleRefresh}
         disabled={items.length === 0 || isLoading}
-        className="w-full px-4 py-2 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors cursor-pointer"
+        className="m3e-btn m3e-btn--outlined m3e-btn--s self-center"
       >
-        🔄 プレビューを再生成
+        <Icon name="refresh" />
+        プレビューを再生成
       </button>
     </div>
   );
