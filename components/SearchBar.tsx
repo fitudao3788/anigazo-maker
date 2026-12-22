@@ -17,22 +17,42 @@ export function SearchBar({ onSearch, onSuggestionSelect }: SearchBarProps) {
   const [isLoading, setIsLoading] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const timer = setTimeout(async () => {
-      if (query.trim()) {
-        setIsLoading(true);
-        const results = await fetchSuggestions(query);
-        setSuggestions(results);
-        setIsOpen(true);
-        setIsLoading(false);
-      } else {
-        setSuggestions([]);
-        setIsOpen(false);
-      }
-    }, 300);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const requestIdRef = useRef(0);
 
-    return () => clearTimeout(timer);
-  }, [query]);
+  // 待機中・通信中の候補取得を無効にする。検索後に候補リストが開き直すのを防ぐ
+  const cancelSuggestions = () => {
+    clearTimeout(timerRef.current);
+    requestIdRef.current++;
+  };
+
+  useEffect(() => cancelSuggestions, []);
+
+  const closeSuggestions = () => {
+    cancelSuggestions();
+    setSuggestions([]);
+    setIsOpen(false);
+    setIsLoading(false);
+  };
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    if (!value.trim()) {
+      closeSuggestions();
+      return;
+    }
+
+    cancelSuggestions();
+    const requestId = requestIdRef.current;
+    timerRef.current = setTimeout(async () => {
+      setIsLoading(true);
+      const results = await fetchSuggestions(value);
+      if (requestId !== requestIdRef.current) return;
+      setSuggestions(results);
+      setIsOpen(true);
+      setIsLoading(false);
+    }, 300);
+  };
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -47,8 +67,7 @@ export function SearchBar({ onSearch, onSuggestionSelect }: SearchBarProps) {
 
   const handleSearch = (searchQuery: string) => {
     onSearch(searchQuery);
-    setIsOpen(false);
-    setSuggestions([]);
+    closeSuggestions();
   };
 
   const handleSuggestionClick = (suggestion: string) => {
@@ -74,8 +93,8 @@ export function SearchBar({ onSearch, onSuggestionSelect }: SearchBarProps) {
         <input
           type="text"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onFocus={() => query.trim() && setIsOpen(true)}
+          onChange={(e) => handleQueryChange(e.target.value)}
+          onFocus={() => suggestions.length > 0 && setIsOpen(true)}
           placeholder="アニメのタイトルを検索..."
           aria-label="アニメのタイトルを検索"
           className="body-large h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-on-surface-variant"
